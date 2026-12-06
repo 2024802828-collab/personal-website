@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Personal Website | Nurin Natasya</title>
+
+    <link rel="icon" type="image/jpeg" href="images/flower.jpg">
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff8fc, #ffe4f0, #ffffff);
+            color: #211b21;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 25px rgba(214, 51, 132, 0.08);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #d63384;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #211b21;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e75496;
+        }
+
+        /* MUSIC PLAYER */
+
+        .music-section {
+            display: flex;
+            justify-content: center;
+            padding: 20px 10%;
+        }
+
+        .music-player {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 13px 22px;
+            border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.12);
+            border: 1px solid #f8c8dc;
+            transition: 0.3s;
+        }
+
+        .music-player:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(214, 51, 132, 0.18);
+        }
+
+        .music-icon {
+            width: 42px;
+            height: 42px;
+            background: #fde3ef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .music-icon.playing {
+            animation: rotateMusic 3s linear infinite;
+        }
+
+        @keyframes rotateMusic {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .music-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .music-info h4 {
+            font-size: 12px;
+            color: #d63384;
+        }
+
+        .music-info p {
+            font-size: 10px;
+            color: #92798a;
+        }
+
+        .music-player button {
+            border: none;
+            background: #d63384;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .music-player button:hover {
+            background: #b8206c;
+            transform: scale(1.05);
+        }
+
+        /* DIGITAL CLOCK AND DATE */
+
+        .datetime-section {
+            display: flex;
+            justify-content: center;
+            padding: 5px 10% 25px;
+        }
+
+        .datetime-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 35px;
+            background: white;
+            padding: 18px 35px;
+            border-radius: 18px;
+            border: 1px solid #f8c8dc;
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.10);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .datetime-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(214, 51, 132, 0.16);
+        }
+
+        .datetime-item h4 {
+            font-size: 10px;
+            color: #d63384;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .datetime-item p {
+            font-size: 17px;
+            font-weight: 700;
+            color: #4b3543;
+        }
+
+        .datetime-divider {
+            width: 1px;
+            height: 40px;
+            background: #f3c5d9;
+        }
+
+        /* WELCOME NOTIFICATION */
+
+        .welcome-toast {
+            position: fixed;
+            top: 100px;
+            right: 25px;
+            z-index: 2000;
+            background: white;
+            border-left: 5px solid #d63384;
+            padding: 18px 22px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(214, 51, 132, 0.18);
+            max-width: 320px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(40px);
+            transition: 0.5s ease;
+        }
+
+        .welcome-toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .welcome-toast h4 {
+            color: #d63384;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .welcome-toast p {
+            color: #746773;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 85vh;
+            padding: 70px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            position: relative;
+        }
+
+        .hero-content {
+            flex: 1;
+            animation: slideLeft 1s ease;
+        }
+
+        .welcome {
+            color: #e75496;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(38px, 5vw, 62px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 span {
+            color: #d63384;
+        }
+
+        .hero-content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #6e5263;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            max-width: 550px;
+            color: #746773;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #d63384;
+            color: white;
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.25);
+        }
+
+        .btn-secondary {
+            border: 2px solid #d63384;
+            color: #d63384;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(214, 51, 132, 0.25);
+        }
+
+        /* PROFILE IMAGE */
+
+        .profile-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            animation: slideRight 1s ease;
+        }
+
+        .profile-box {
+            width: 350px;
+            height: 440px;
+            background: white;
+            padding: 12px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(214, 51, 132, 0.2);
+            position: relative;
+            transition: 0.4s;
+        }
+
+        .profile-box:hover {
+            transform: translateY(-10px) rotate(1deg);
+        }
+
+        .profile-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+
+        .profile-label {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .profile-label h3 {
+            color: #d63384;
+            font-size: 17px;
+        }
+
+        .profile-label p {
+            color: #6e5263;
+            font-size: 10px;
+        }
+
+        /* IMAGE MAP SECTION */
+
+        .image-map-section {
+            padding: 75px 10%;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        .image-map-title {
+            margin-bottom: 35px;
+        }
+
+        .image-map-title .subtitle {
+            color: #e75496;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .image-map-title h2 {
+            font-size: 34px;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .image-map-title h2 span {
+            color: #e75496;
+        }
+
+        .image-map-title p {
+            color: #6e626b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .image-map-container {
+            max-width: 800px;
+            margin: auto;
+            padding: 12px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(214, 51, 132, 0.13);
+        }
+
+        .image-map-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .image-map-note {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #9b7b8c;
+        }
+
+        /* QUICK LINKS */
+
+        .quick-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .quick-links a {
+            text-decoration: none;
+            color: #d63384;
+            background: white;
+            border: 1px solid #f5c2d9;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .quick-links a:hover {
+            background: #d63384;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #211b21;
+            color: white;
+            text-align: center;
+            padding: 25px 10%;
+        }
+
+        footer p {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #e8cbd9;
+        }
+
+        footer span {
+            color: #ff8fbd;
+            font-weight: 700;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            header {
+                padding: 20px 5%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 60px 7%;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 55px 7%;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .profile-box {
+                width: 290px;
+                height: 370px;
+            }
+
+            .image-map-title h2 {
+                font-size: 27px;
+            }
+
+            .music-section {
+                padding: 18px 5%;
+            }
+
+            .datetime-box {
+                gap: 18px;
+                padding: 15px 18px;
+            }
+
+            .datetime-item p {
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            nav {
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 9px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .image-map-section {
+                padding: 55px 5%;
+            }
+
+            .music-player {
+                gap: 10px;
+                padding: 10px 14px;
+            }
+
+            .music-player button {
+                padding: 9px 13px;
+                font-size: 10px;
+            }
+
+            .datetime-box {
+                gap: 12px;
+                padding: 14px 12px;
+            }
+
+            .datetime-item h4 {
+                font-size: 8px;
+            }
+
+            .datetime-item p {
+                font-size: 11px;
+            }
+
+            .welcome-toast {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+                top: 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- WELCOME NOTIFICATION -->
+
+    <div class="welcome-toast" id="welcomeToast">
+        <h4>Welcome, Visitors! ♡</h4>
+        <p>
+            Thank you for visiting Nurin Natasya's Personal Website.
+            Hope you enjoy exploring!
+        </p>
+    </div>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <div class="logo">NURIN.</div>
+
+        <nav>
+            <a href="index.html" class="active">HOME</a>
+            <a href="biodata.html">BIODATA</a>
+            <a href="education.html">EDUCATION</a>
+            <a href="experience.html">EXPERIENCE</a>
+            <a href="skills.html">SKILLS</a>
+            <a href="family.html">FAMILY</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MUSIC PLAYER -->
+
+    <section class="music-section">
+
+        <div class="music-player">
+
+            <div class="music-icon" id="musicIcon">
+                🎵
+            </div>
+
+            <div class="music-info">
+                <h4>Stop the Wedding</h4>
+                <p>Artist: Ashe</p>
+            </div>
+
+            <audio id="myMusic" loop>
+                <source src="audio/Ashe - Stop The Wedding!.mp4" type="audio/mp4">
+                Your browser does not support audio.
+            </audio>
+
+            <button onclick="toggleMusic()" id="musicBtn">
+                ▶ PLAY
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- DIGITAL CLOCK AND DYNAMIC DATE -->
+
+    <section class="datetime-section">
+
+        <div class="datetime-box">
+
+            <div class="datetime-item">
+                <h4>CURRENT TIME</h4>
+                <p id="clock">00:00:00</p>
+            </div>
+
+            <div class="datetime-divider"></div>
+
+            <div class="datetime-item">
+                <h4>TODAY'S DATE</h4>
+                <p id="date">Loading...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="welcome">
+                WELCOME TO MY PERSONAL WEBSITE
+            </div>
+
+            <h1>
+                Hello, I'm <span>Nurin Natasya</span>
+            </h1>
+
+            <h3>
+                Information Management Student
+            </h3>
+
+            <p>
+                An Information Management student at Universiti
+                Teknologi MARA (UiTM), Johor Branch. I am passionate
+                about learning, personal development, administration
+                and digital technology.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="biodata.html" class="btn btn-primary">
+                    EXPLORE MY BIODATA →
+                </a>
+
+                <a href="contact.html" class="btn btn-secondary">
+                    CONTACT ME
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-container">
+
+            <div class="profile-box">
+
+                <img src="images/nurininterface.jpg.jpeg" alt="Nurin Natasya">
+
+                <div class="profile-label">
+                    <h3>Nurin Natasya</h3>
+                    <p>Diploma in Information Management | UiTM</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- IMAGE MAP SECTION -->
+
+    <section class="image-map-section" id="explore">
+
+        <div class="image-map-title">
+
+            <div class="subtitle">
+                DISCOVER MORE ABOUT ME
+            </div>
+
+            <h2>
+                Explore My <span>Website</span>
+            </h2>
+
+            <p>
+                Click on each section in the image below to explore
+                different parts of my personal website.
+            </p>
+
+        </div>
+
+
+        <div class="image-map-container">
+
+            <img
+                src="images/interface.jpg"
+                alt="Image map with links to Biodata, Education, Experience and Gallery"
+                usemap="#websiteMap"
+                id="exploreImage"
+                width="800"
+                height="400"
+            >
+
+            <map name="websiteMap">
+
+                <area
+                    shape="rect"
+                    coords="0,0,400,200"
+                    href="biodata.html"
+                    alt="Explore My Biodata"
+                    title="Biodata"
+                >
+
+                <area
+                    shape="rect"
+                    coords="400,0,800,200"
+                    href="education.html"
+                    alt="Explore My Education"
+                    title="Education"
+                >
+
+                <area
+                    shape="rect"
+                    coords="0,200,400,400"
+                    href="experience.html"
+                    alt="Explore My Experience"
+                    title="Experience"
+                >
+
+                <area
+                    shape="rect"
+                    coords="400,200,800,400"
+                    href="gallery.html"
+                    alt="Explore My Gallery"
+                    title="Gallery"
+                >
+
+            </map>
+
+        </div>
+
+
+        <p class="image-map-note">
+            Select any section in the image to explore my website.
+        </p>
+
+
+        <!-- ALTERNATIVE TEXT LINKS -->
+
+        <div class="quick-links">
+
+            <a href="biodata.html">BIODATA</a>
+            <a href="education.html">EDUCATION</a>
+            <a href="experience.html">EXPERIENCE</a>
+            <a href="gallery.html">GALLERY</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 <span>Nurin Natasya</span>.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Personal Website | Diploma in Information Management | UiTM Johor
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT / SCRIPTING -->
+
+    <script>
+
+        /* 1. MUSIC PLAYER */
+
+        const music = document.getElementById("myMusic");
+        const musicBtn = document.getElementById("musicBtn");
+        const musicIcon = document.getElementById("musicIcon");
+
+        function toggleMusic() {
+
+            if (music.paused) {
+
+                music.play().then(() => {
+
+                    musicBtn.innerHTML = "⏸ PAUSE";
+                    musicIcon.classList.add("playing");
+
+                }).catch(error => {
+
+                    alert("Unable to play audio. Please check your audio file.");
+
+                });
+
+            } else {
+
+                music.pause();
+
+                musicBtn.innerHTML = "▶ PLAY";
+                musicIcon.classList.remove("playing");
+
+            }
+
+        }
+
+        music.addEventListener("ended", function() {
+
+            musicBtn.innerHTML = "▶ PLAY";
+            musicIcon.classList.remove("playing");
+
+        });
+
+
+        /* 2. DIGITAL CLOCK */
+
+        function showTime() {
+
+            const currentTime = new Date();
+
+            const time = currentTime.toLocaleTimeString("en-MY", {
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            });
+
+            document.getElementById("clock").innerHTML = time;
+
+        }
+
+        // Update clock every second
+
+        showTime();
+
+        setInterval(showTime, 1000);
+
+
+        /* 3. DYNAMIC DATE */
+
+        function showDate() {
+
+            const today = new Date();
+
+            const date = today.toLocaleDateString("en-GB", {
+                weekday: "short",
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
+
+            document.getElementById("date").innerHTML = date;
+
+        }
+
+        showDate();
+
+
+        /* 4. WELCOME NOTIFICATION */
+
+        window.addEventListener("load", function() {
+
+            const notification = document.getElementById("welcomeToast");
+
+            notification.classList.add("show");
+
+            // Hide notification after 5 seconds
+
+            setTimeout(function() {
+
+                notification.classList.remove("show");
+
+            }, 5000);
+
+        });
+
+
+        /* 5. RESPONSIVE IMAGE MAP SCRIPT */
+
+        const image = document.getElementById("exploreImage");
+
+        const areas = document.querySelectorAll(
+            'map[name="websiteMap"] area'
+        );
+
+        const originalWidth = 800;
+        const originalHeight = 400;
+
+        const coordinates = [
+            [0, 0, 400, 200],
+            [400, 0, 800, 200],
+            [0, 200, 400, 400],
+            [400, 200, 800, 400]
+        ];
+
+        function resizeImageMap() {
+
+            const scaleX = image.clientWidth / originalWidth;
+            const scaleY = image.clientHeight / originalHeight;
+
+            areas.forEach((area, index) => {
+
+                area.coords = coordinates[index]
+                    .map((value, i) => {
+
+                        return Math.round(
+                            value * (i % 2 === 0 ? scaleX : scaleY)
+                        );
+
+                    })
+                    .join(",");
+
+            });
+
+        }
+
+        image.addEventListener("load", resizeImageMap);
+
+        window.addEventListener("resize", resizeImageMap);
+
+        if (image.complete) {
+            resizeImageMap();
+        }
+
+    </script>
+
+</body>
+</html>
+

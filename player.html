@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Player</title>
+</head>
+<body>
+
+<audio id="myMusic" loop>
+    <source src="audio/Ashe - Stop The Wedding!.mp4" type="audio/mp4">
+</audio>
+
+<script>
+    const music = document.getElementById("myMusic");
+
+    window.addEventListener("message", function(event) {
+        if (event.data === "PLAY_MUSIC") {
+            music.play().catch(error => {
+                console.log("Audio playback requires user interaction.");
+            });
+        }
+
+        if (event.data === "PAUSE_MUSIC") {
+            music.pause();
+        }
+    });
+</script>
+
+</body>
+</html>

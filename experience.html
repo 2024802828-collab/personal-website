@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Experience | Nurin Natasya</title>
+
+    <link rel="icon" type="image/jpeg" href="images/flower.jpg">
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f8;
+            color: #222;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            width: 100%;
+            padding: 20px 7%;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #d63384;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 22px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: #d63384;
+        }
+
+        /* HERO */
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 45px;
+        }
+
+        .hero span {
+            color: #d63384;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin: 12px 0;
+            font-weight: 800;
+            color: #222;
+        }
+
+        .hero h1 span {
+            color: #d63384;
+            font-size: inherit;
+            letter-spacing: 0;
+        }
+
+        .hero p {
+            color: #777;
+            font-size: 14px;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 35px 7% 55px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 27px;
+            color: #222;
+            font-weight: 800;
+        }
+
+        .section-title h2 span {
+            color: #d63384;
+        }
+
+        .section-title p {
+            font-size: 13px;
+            color: #888;
+            margin-top: 7px;
+        }
+
+        /* CARD GRID */
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* ALL CARDS SAME FORMAT */
+
+        .experience-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.3s ease;
+            border: 1px solid #f4dce7;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(214,51,132,0.15);
+        }
+
+        /* SQUARE IMAGE */
+
+        .experience-card img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+            background: #f8dce9;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card-content h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .card-content .date {
+            color: #d63384;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .card-content p {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 12px;
+            background: #ffe4ef;
+            color: #c21868;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 25px 15px;
+            font-size: 12px;
+            margin-top: 35px;
+        }
+
+        footer span {
+            color: #ff77b7;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .experience-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+
+            .section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <div class="logo">NN.</div>
+
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="biodata.html">BIODATA</a></li>
+            <li><a href="education.html">EDUCATION</a></li>
+            <li><a href="experience.html" class="active">EXPERIENCE</a></li>
+            <li><a href="skills.html">SKILLS</a></li>
+            <li><a href="family.html">FAMILY</a></li>
+            <li><a href="gallery.html">GALLERY</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+        <span>MY JOURNEY & ACHIEVEMENTS</span>
+
+        <h1>My <span>Experience</span></h1>
+
+        <p>
+            A collection of my working experiences, leadership roles,
+            university activities, volunteering experiences and achievements
+            throughout my personal and academic journey.
+        </p>
+    </section>
+
+
+    <!-- WORK EXPERIENCE -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <h2>Work <span>Experience</span></h2>
+            <p>My previous employment and internship experiences.</p>
+        </div>
+
+        <div class="experience-grid">
+
+            <div class="experience-card">
+                <img src="images/intern.jpg.jpeg" alt="SNI Internship">
+
+                <div class="card-content">
+                    <h3>Internship - SNI Engineering</h3>
+                    <div class="date">27 July - 18 September 2026</div>
+                    <p>
+                        Completed an eight-week internship at Sustainable
+                        & Innovation Engineering Sdn. Bhd., Skudai.
+                        Gained experience in administration, documentation,
+                        filing and office management.
+                    </p>
+                    <span class="tag">Internship</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/saleassistant.jpg.jpeg" alt="Jakel Experience">
+
+                <div class="card-content">
+                    <h3>Sales Assistant - Jakel</h3>
+                    <div class="date">1 March - 1 August 2024</div>
+                    <p>
+                        Worked as a sales assistant at Jakel Johor Bahru.
+                        Developed customer service, communication and
+                        teamwork skills.
+                    </p>
+                    <span class="tag">Part-Time Work</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/cashier,jpg.jpeg" alt="Wow Shopper Experience">
+
+                <div class="card-content">
+                    <h3>Cashier - Wow Shopper</h3>
+                    <div class="date">9 September 2022 - 1 January 2023</div>
+                    <p>
+                        Worked as a cashier at Wow Shopper Senai.
+                        Gained experience in handling transactions,
+                        customer service and daily retail operations.
+                    </p>
+                    <span class="tag">Part-Time Work</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LEADERSHIP AND ACTIVITIES -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <h2>Leadership & <span>Activities</span></h2>
+            <p>My involvement in university programmes and extracurricular activities.</p>
+        </div>
+
+        <div class="experience-grid">
+
+            <div class="experience-card">
+                <img src="images/kayak.jpg.jpeg" alt="Kayak Activity">
+
+                <div class="card-content">
+                    <h3>Kayak Activity - Kor Kembara UiTM</h3>
+                    <div class="date">Pulau Besar, Melaka</div>
+                    <p>
+                        Participated in a kayaking activity organised
+                        by Kor Kembara UiTM. This experience enhanced
+                        my confidence, teamwork and outdoor skills.
+                    </p>
+                    <span class="tag">Outdoor Activity</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/faci.jpg.jpeg" alt="IMS Facilitator">
+
+                <div class="card-content">
+                    <h3>IMS Club Facilitator</h3>
+                    <div class="date">20 November 2025</div>
+                    <p>
+                        Served as a facilitator under IMS Club
+                        at SMK Gemereh, assisting with programme
+                        activities and student participation.
+                    </p>
+                    <span class="tag">Facilitator</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/buildingteam.jpg.jpeg" alt="IMS Team Building">
+
+                <div class="card-content">
+                    <h3>IMS Team Building</h3>
+                    <div class="date">1st Place - Group Competition</div>
+                    <p>
+                        Achieved first place as a group in the
+                        IMS Team Building activity through teamwork,
+                        cooperation and effective communication.
+                    </p>
+                    <span class="tag">Team Achievement</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/score.jpg.jpeg" alt="Score Orienteering">
+
+                <div class="card-content">
+                    <h3>Score Orienteering - Kor Kembara</h3>
+                    <div class="date">13 December 2025</div>
+                    <p>
+                        Achieved second place in the Score Orienteering
+                        competition as a duo under Kor Kembara.
+                    </p>
+                    <span class="tag">2nd Place</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/jawatankuasa.jpeg" alt="JPK Kolej Kediaman C">
+
+                <div class="card-content">
+                    <h3>JPK Kolej Kediaman C</h3>
+                    <div class="date">Session 2026/2027</div>
+                    <p>
+                        Served as a committee member under the
+                        Multimedia Bureau, contributing to media,
+                        publicity and documentation activities.
+                    </p>
+                    <span class="tag">Leadership</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/jamuan.jpg.jpeg" alt="Jamuan Makan Kembara">
+
+                <div class="card-content">
+                    <h3>Jamuan Makan Kembara Semester 3</h3>
+                    <div class="date">22 January 2026</div>
+                    <p>
+                        Served as Assistant Programme Leader and
+                        Master of Ceremony for the Semester 3
+                        Kembara dinner programme.
+                    </p>
+                    <span class="tag">Programme Committee</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/schoolemcee.jpg.jpeg" alt="School Emcee">
+
+                <div class="card-content">
+                    <h3>School Event Emcee</h3>
+                    <div class="date">School Years</div>
+                    <p>
+                        Frequently appointed as an emcee for school
+                        events, developing public speaking,
+                        communication and confidence.
+                    </p>
+                    <span class="tag">Public Speaking</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/volunteer.jpeg" alt="Projek Shopping Raya">
+
+                <div class="card-content">
+                    <h3>Projek Shopping Raya - Mydin</h3>
+                    <div class="date">7 March 2026</div>
+                    <p>
+                        Volunteered in providing shopping contributions
+                        for asnaf recipients under Projek Shopping Raya
+                        at Mydin Mutiara Rini.
+                    </p>
+                    <span class="tag">Volunteering</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/sulamleader.jpg.jpeg" alt="SULAM Programme">
+
+                <div class="card-content">
+                    <h3>SULAM Programme Leader - JSI1105A</h3>
+                    <div class="date">UiTM Johor, Segamat</div>
+                    <p>
+                        Led the class SULAM programme with a booth
+                        themed Child Grooming, focusing on awareness
+                        and educational activities.
+                    </p>
+                    <span class="tag">Programme Leader</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/emceesulam.jpeg" alt="MCMC Safe Internet Carnival">
+
+                <div class="card-content">
+                    <h3>Karnival Kempen Internet Selamat</h3>
+                    <div class="date">UiTM Collaboration with MCMC</div>
+                    <p>
+                        Served as an emcee for Karnival Kempen Internet
+                        Selamat, a programme organised in collaboration
+                        with the Malaysian Communications and Multimedia
+                        Commission (MCMC).
+                    </p>
+                    <span class="tag">Event Emcee</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ACHIEVEMENTS -->
+
+    <section class="section">
+
+        <div class="section-title">
+            <h2>Achievements & <span>Awards</span></h2>
+            <p>Recognition and achievements throughout my academic journey.</p>
+        </div>
+
+        <div class="experience-grid">
+
+            <div class="experience-card">
+                <img src="images/teambuilding.jpg.jpeg" alt="IMS Team Building Award">
+
+                <div class="card-content">
+                    <h3>1st Place - IMS Team Building</h3>
+                    <div class="date">Group Competition</div>
+                    <p>
+                        Awarded first place as a group in the
+                        IMS Team Building competition.
+                    </p>
+                    <span class="tag">1st Place</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/kembara.jpeg" alt="Orienteering Award">
+
+                <div class="card-content">
+                    <h3>2nd Place - Score Orienteering</h3>
+                    <div class="date">13 December 2025</div>
+                    <p>
+                        Achieved second place in a duo category
+                        under Kor Kembara.
+                    </p>
+                    <span class="tag">2nd Place</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/thecoolest.co.jpg.jpeg" alt="The Coolest.CO Presentation">
+
+                <div class="card-content">
+                    <h3>Best Group Presentation - The Coolest.CO</h3>
+                    <div class="date">Semester 4 - ENT300</div>
+                    <p>
+                        Achieved third place for Best Group Presentation
+                        through The Coolest.CO project in ENT300.
+                    </p>
+                    <span class="tag">3rd Place</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/deansaward.jpg.jpeg" alt="Dean's Award">
+
+                <div class="card-content">
+                    <h3>Dean's Award - Semester 4</h3>
+                    <div class="date">GPA 3.78</div>
+                    <p>
+                        Received the Dean's Award in recognition
+                        of academic performance during Semester 4
+                        with a GPA of 3.78.
+                    </p>
+                    <span class="tag">Academic Achievement</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+
+        <div class="section-title">
+            <h2>Professional <span>Skills Gained</span></h2>
+            <p>Skills developed through my working and extracurricular experiences.</p>
+        </div>
+
+        <div class="experience-grid">
+
+            <div class="experience-card">
+                <img src="images/interview.jpg.jpeg" alt="Communication Skills">
+
+                <div class="card-content">
+                    <h3>Communication Skills</h3>
+                    <p>
+                        Improved communication and interpersonal skills
+                        through emceeing, teamwork and customer service.
+                    </p>
+                    <span class="tag">Soft Skills</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/leadership.jpg.jpeg" alt="Leadership Skills">
+
+                <div class="card-content">
+                    <h3>Leadership & Teamwork</h3>
+                    <p>
+                        Developed leadership, collaboration and
+                        problem-solving abilities through university
+                        programmes and committee responsibilities.
+                    </p>
+                    <span class="tag">Leadership</span>
+                </div>
+            </div>
+
+            <div class="experience-card">
+                <img src="images/admin.jpg.jpeg" alt="Administrative Skills">
+
+                <div class="card-content">
+                    <h3>Administrative Skills</h3>
+                    <p>
+                        Gained practical knowledge in documentation,
+                        filing, record management and office administration.
+                    </p>
+                    <span class="tag">Administration</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 <span>Nurin Natasya</span>. All Rights Reserved.</p>
+        <p>My Personal Website | Information Management Student</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Biodata | Nurin Natasya</title>
+
+    <link rel="icon" type="image/jpeg" href="images/flower.jpg">
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff8fc, #ffeaf3, #ffffff);
+            color: #211b21;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            width: 100%;
+            padding: 23px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 5px 25px rgba(214,51,132,0.07);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #e75496;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #211b21;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e75496;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            padding: 85px 10% 65px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            width: 250px;
+            height: 250px;
+            background: #f8c5dc;
+            filter: blur(90px);
+            position: absolute;
+            top: 0;
+            left: -70px;
+            opacity: 0.6;
+        }
+
+        .hero::after {
+            content: "";
+            width: 250px;
+            height: 250px;
+            background: #f5a9cd;
+            filter: blur(100px);
+            position: absolute;
+            bottom: 0;
+            right: -80px;
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 1s ease;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 22px;
+            background: white;
+            color: #e75496;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 20px rgba(214,51,132,0.1);
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 68px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #e75496;
+        }
+
+        .hero p {
+            color: #756873;
+            font-size: 14px;
+            line-height: 2;
+            max-width: 620px;
+            margin: auto;
+        }
+
+        /* MAIN PROFILE */
+
+        .profile-section {
+            max-width: 1150px;
+            margin: 20px auto 70px;
+            padding: 0 25px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 28px;
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 15px 45px rgba(214,51,132,0.12);
+            border: 1px solid #f8dce9;
+            animation: fadeUp 1.2s ease;
+        }
+
+        /* PROFILE IMAGE */
+
+        .profile-image {
+            width: 100%;
+            height: 350px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe0ed, #f4a9cb);
+            box-shadow: 0 10px 30px rgba(214,51,132,0.18);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.5s;
+        }
+
+        .profile-image:hover img {
+            transform: scale(1.06);
+        }
+
+        /* PROFILE DETAILS */
+
+        .profile-details .small-title {
+            color: #e75496;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .profile-details h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .profile-details h2 span {
+            color: #e75496;
+        }
+
+        .profile-details .intro {
+            font-size: 13px;
+            color: #756873;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        .profile-details .status {
+            display: inline-block;
+            background: #fff0f7;
+            color: #d63384;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .profile-details .status i {
+            margin-right: 7px;
+        }
+
+        .quick-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .quick-box {
+            padding: 15px;
+            background: #fff8fc;
+            border-radius: 13px;
+            border: 1px solid #f8e0eb;
+        }
+
+        .quick-box small {
+            display: block;
+            color: #a28d99;
+            font-size: 10px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .quick-box strong {
+            font-size: 12px;
+            color: #302530;
+        }
+
+        /* SECTION HEADING */
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title small {
+            color: #e75496;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        .section-title h2 span {
+            color: #e75496;
+        }
+
+        /* INFORMATION CARDS */
+
+        .information-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 90px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 22px;
+            border: 1px solid #f8dce9;
+            box-shadow: 0 10px 30px rgba(214,51,132,0.07);
+            transition: 0.4s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 18px 40px rgba(214,51,132,0.15);
+        }
+
+        .icon-box {
+            width: 52px;
+            height: 52px;
+            background: #fff0f7;
+            color: #e75496;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .info-card h3 span {
+            color: #e75496;
+        }
+
+        .info-card p {
+            font-size: 12px;
+            line-height: 2.5;
+            color: #756873;
+            border-bottom: 1px solid #f8e7ef;
+        }
+
+        .info-card p:last-child {
+            border: none;
+        }
+
+        .info-card p strong {
+            color: #302530;
+        }
+
+        /* INTERESTS */
+
+        .interest-section {
+            background: #211b21;
+            padding: 75px 10%;
+            text-align: center;
+            color: white;
+            border-radius: 35px 35px 0 0;
+        }
+
+        .interest-section .section-title h2 {
+            color: white;
+        }
+
+        .interest-section .section-title p {
+            color: #c5b6c0;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .interest-grid {
+            max-width: 1000px;
+            margin: 40px auto 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .interest-card {
+            padding: 27px 15px;
+            background: #302630;
+            border: 1px solid #55404e;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .interest-card:hover {
+            background: #e75496;
+            transform: translateY(-8px);
+        }
+
+        .interest-card i {
+            font-size: 27px;
+            color: #f5a9cd;
+            margin-bottom: 15px;
+        }
+
+        .interest-card:hover i {
+            color: white;
+        }
+
+        .interest-card h3 {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #211b21;
+            color: #bbaeb7;
+            font-size: 11px;
+        }
+
+        footer span {
+            color: #f5a9cd;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 950px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .profile-card {
+                grid-template-columns: 220px 1fr;
+                gap: 25px;
+            }
+
+            .information-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .interest-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .hero {
+                padding: 60px 7%;
+            }
+
+            .profile-card {
+                grid-template-columns: 1fr;
+                padding: 22px;
+            }
+
+            .profile-image {
+                height: 380px;
+                max-width: 320px;
+                margin: auto;
+            }
+
+            .profile-details {
+                text-align: center;
+            }
+
+            .quick-info {
+                text-align: left;
+            }
+
+            .information-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .interest-section {
+                padding: 60px 7%;
+            }
+
+            .interest-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="logo">NURIN<span>.</span></div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="biodata.html" class="active">BIODATA</a>
+            <a href="education.html">EDUCATION</a>
+            <a href="experience.html">EXPERIENCE</a>
+            <a href="skills.html">SKILLS</a>
+            <a href="family.html">FAMILY</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="tag">GET TO KNOW ME</div>
+
+            <h1>My Personal <span>Biodata.</span></h1>
+
+            <p>
+                Welcome to my personal space. Here is a little introduction
+                about who I am, my background, academic journey and the
+                things that make me who I am today.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN PROFILE -->
+
+    <section class="profile-section">
+
+        <div class="profile-card">
+
+            <div class="profile-image">
+
+                <!-- CHANGE YOUR IMAGE PATH HERE -->
+
+                <img src="images/nurin.jpeg" alt="Nurin Natasya">
+
+            </div>
+
+
+            <div class="profile-details">
+
+                <div class="small-title">HELLO, NICE TO MEET YOU</div>
+
+                <h2>I'm <span>Nurin Natasya</span></h2>
+
+                <div class="status">
+                    <i class="fas fa-graduation-cap"></i>
+                    Information Management Student
+                </div>
+
+                <p class="intro">
+                    I am a Diploma in Information Management student
+                    at Universiti Teknologi MARA (UiTM), Johor Branch.
+                    I have a strong interest in administration, digital
+                    creativity, information management and continuous
+                    personal development.
+                </p>
+
+
+                <div class="quick-info">
+
+                    <div class="quick-box">
+                        <small>FULL NAME</small>
+                        <strong>Nurin Natasya binti Nor Asmadi</strong>
+                    </div>
+
+                    <div class="quick-box">
+                        <small>NATIONALITY</small>
+                        <strong>Malaysian</strong>
+                    </div>
+
+                    <div class="quick-box">
+                        <small>INSTITUTION</small>
+                        <strong>Universiti Teknologi MARA</strong>
+                    </div>
+
+                    <div class="quick-box">
+                        <small>LOCATION</small>
+                        <strong>Johor, Malaysia</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PERSONAL INFORMATION -->
+
+    <section class="profile-section">
+
+        <div class="section-title">
+
+            <small>MY BACKGROUND</small>
+
+            <h2>Personal <span>Information</span></h2>
+
+        </div>
+
+
+        <div class="information-grid">
+
+
+            <!-- PERSONAL -->
+
+            <div class="info-card">
+
+                <div class="icon-box">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <h3>Personal <span>Details</span></h3>
+
+                <p><strong>Name:</strong> Nurin Natasya</p>
+
+                <p><strong>Nationality:</strong> Malaysian</p>
+
+                <p><strong>Gender:</strong> Female</p>
+
+                <p><strong>Language:</strong> Malay & English</p>
+
+            </div>
+
+
+            <!-- ACADEMIC -->
+
+            <div class="info-card">
+
+                <div class="icon-box">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+
+                <h3>Academic <span>Profile</span></h3>
+
+                <p><strong>University:</strong> UiTM</p>
+
+                <p><strong>Branch:</strong> Johor</p>
+
+                <p><strong>Campus:</strong> Segamat</p>
+
+                <p><strong>Programme:</strong> Diploma in Information Management</p>
+
+                <p><strong>Semester:</strong> 5</p>
+
+            </div>
+
+
+            <!-- PERSONALITY -->
+
+            <div class="info-card">
+
+                <div class="icon-box">
+                    <i class="fas fa-heart"></i>
+                </div>
+
+                <h3>Personal <span>Interests</span></h3>
+
+                <p><strong>Creativity:</strong> Digital Design</p>
+
+                <p><strong>Photography:</strong> Scenery & Nature</p>
+
+                <p><strong>Technology:</strong> Digital Tools</p>
+
+                <p><strong>Development:</strong> Learning New Skills</p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- PERSONAL INTERESTS -->
+
+    <section class="interest-section">
+
+        <div class="section-title">
+
+            <small>WHAT I LOVE</small>
+
+            <h2>My Personal <span>Interests</span></h2>
+
+            <p>
+                Some of the things I enjoy exploring and learning
+                in my daily life.
+            </p>
+
+        </div>
+
+
+        <div class="interest-grid">
+
+            <div class="interest-card">
+                <i class="fas fa-camera"></i>
+                <h3>Photography</h3>
+            </div>
+
+            <div class="interest-card">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Digital Creativity</h3>
+            </div>
+
+            <div class="interest-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Learning</h3>
+            </div>
+
+            <div class="interest-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Technology</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 <span>Nurin Natasya</span>. All Rights Reserved.
+
+    </footer>
+
+
+</body>
+</html>
+
+
+

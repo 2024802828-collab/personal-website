@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Skills | Nurin Natasya</title>
+  
+    <link rel="icon" type="image/jpeg" href="images/flower.jpg">
+
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff8fc;
+            color: #292129;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px #e9c6d533;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #e75496;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 22px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #e75496;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 90px 10%;
+            text-align: center;
+            background: linear-gradient(135deg, #fff1f8, #f6c9df);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 9px 20px;
+            background: white;
+            color: #d63384;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: #d63384;
+        }
+
+        .hero p {
+            margin-top: 15px;
+            color: #777;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* INTRO */
+
+        .intro {
+            text-align: center;
+            padding: 75px 10% 35px;
+        }
+
+        .intro h2 {
+            font-size: 30px;
+        }
+
+        .intro h2 span {
+            color: #e75496;
+        }
+
+        .intro p {
+            color: #888;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        /* SKILL CATEGORY */
+
+        .skills-container {
+            max-width: 1100px;
+            margin: 20px auto 80px;
+            padding: 0 30px;
+        }
+
+        .category-title {
+            font-size: 21px;
+            margin-bottom: 25px;
+            color: #302530;
+            border-left: 5px solid #e75496;
+            padding-left: 15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 55px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            border: 1px solid #f8dce9;
+            box-shadow: 0 10px 30px #d6338412;
+            transition: 0.4s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px #d6338425;
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .skill-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            background: #ffe5f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 25px;
+            box-shadow: 4px 4px 12px #e7549620;
+        }
+
+        .skill-header h3 {
+            font-size: 15px;
+            color: #302530;
+        }
+
+        .skill-header p {
+            font-size: 11px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .skill-info span:last-child {
+            color: #d63384;
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #f2d5e3;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f5a1c7, #d63384);
+            border-radius: 20px;
+            animation: grow 1.5s ease;
+        }
+
+        @keyframes grow {
+            from {
+                width: 0;
+            }
+        }
+
+        /* SOFT SKILLS */
+
+        .soft-skills {
+            background: #211b21;
+            padding: 80px 10%;
+            color: white;
+            text-align: center;
+        }
+
+        .soft-skills h2 {
+            font-size: 30px;
+        }
+
+        .soft-skills h2 span {
+            color: #ff8fc2;
+        }
+
+        .soft-skills > p {
+            color: #bbb;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .soft-grid {
+            max-width: 1000px;
+            margin: 40px auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .soft-card {
+            background: #302630;
+            border: 1px solid #634257;
+            padding: 28px 15px;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .soft-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            background: #493345;
+        }
+
+        .soft-card .icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .soft-card h3 {
+            color: #ffacd0;
+            font-size: 14px;
+        }
+
+        .soft-card p {
+            color: #bbb;
+            font-size: 11px;
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        /* SOFTWARE */
+
+        .software {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .software h2 {
+            font-size: 30px;
+        }
+
+        .software h2 span {
+            color: #e75496;
+        }
+
+        .software > p {
+            color: #888;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .software-grid {
+            max-width: 900px;
+            margin: 40px auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .software-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 18px;
+            border: 1px solid #f8dce9;
+            box-shadow: 0 8px 25px #d6338410;
+            transition: 0.3s;
+        }
+
+        .software-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px #d6338425;
+        }
+
+        .software-card .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .software-card h3 {
+            font-size: 13px;
+            color: #d63384;
+        }
+
+        .software-card p {
+            font-size: 10px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        /* PERSONAL DEVELOPMENT */
+
+        .development {
+            padding: 70px 10%;
+            background: linear-gradient(135deg, #fff0f7, #f9d6e7);
+            text-align: center;
+        }
+
+        .development h2 {
+            font-size: 30px;
+        }
+
+        .development h2 span {
+            color: #d63384;
+        }
+
+        .development p {
+            max-width: 700px;
+            margin: 20px auto 0;
+            font-size: 13px;
+            color: #777;
+            line-height: 2;
+        }
+
+        .quote {
+            max-width: 750px;
+            margin: 35px auto 0;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #d6338415;
+            font-size: 16px;
+            font-weight: 600;
+            color: #d63384;
+            font-style: italic;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            background: #171217;
+            color: #aaa;
+            padding: 22px;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 10px;
+            }
+
+            .skills-container {
+                padding: 0 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+<nav>
+    <div class="logo">NURIN.</div>
+
+    <div>
+        <a href="index.html">HOME</a>
+        <a href="biodata.html">BIODATA</a>
+        <a href="education.html">EDUCATION</a>
+        <a href="experience.html">EXPERIENCE</a>
+        <a href="skills.html" class="active">SKILLS</a>
+        <a href="family.html">FAMILY</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="contact.html">CONTACT</a>
+    </div>
+</nav>
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <span class="hero-tag">MY PERSONAL ABILITIES</span>
+
+        <h1>My <span>Skills</span></h1>
+
+        <p>
+            A collection of my technical abilities, professional
+            competencies and personal strengths developed
+            through education and working experiences.
+        </p>
+
+    </div>
+
+
+    <!-- INTRO -->
+
+    <div class="intro">
+
+        <h2>Technical <span>Skills</span></h2>
+
+        <p>
+            My knowledge and abilities in digital tools,
+            office applications and information management.
+        </p>
+
+    </div>
+
+
+    <!-- TECHNICAL SKILLS -->
+
+    <div class="skills-container">
+
+        <!-- OFFICE SKILLS -->
+
+        <h3 class="category-title">Office & Administrative Skills</h3>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+
+                <div class="skill-header">
+                    <div class="skill-icon">📄</div>
+
+                    <div>
+                        <h3>Microsoft Word</h3>
+                        <p>Document Preparation</p>
+                    </div>
+                </div>
+
+                <div class="skill-info">
+                    <span>Proficiency</span>
+                    <span>85%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill" style="width:85%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-header">
+                    <div class="skill-icon">📊</div>
+
+                    <div>
+                        <h3>Microsoft Excel</h3>
+                        <p>Data & Spreadsheet Management</p>
+                    </div>
+                </div>
+
+                <div class="skill-info">
+                    <span>Proficiency</span>
+                    <span>80%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill" style="width:80%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-header">
+                    <div class="skill-icon">📁</div>
+
+                    <div>
+                        <h3>Documentation</h3>
+                        <p>Filing & Records Management</p>
+                    </div>
+                </div>
+
+                <div class="skill-info">
+                    <span>Proficiency</span>
+                    <span>85%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill" style="width:85%"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DIGITAL SKILLS -->
+
+        <h3 class="category-title">Digital & Multimedia Skills</h3>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+
+                <div class="skill-header">
+                    <div class="skill-icon">🎨</div>
+
+                    <div>
+                        <h3>Canva</h3>
+                        <p>Graphic & Visual Design</p>
+                    </div>
+                </div>
+
+                <div class="skill-info">
+                    <span>Proficiency</span>
+                    <span>85%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill" style="width:85%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-header">
+                    <div class="skill-icon">🎬</div>
+
+                    <div>
+                        <h3>Adobe Premiere Pro</h3>
+                        <p>Video Editing & Multimedia</p>
+                    </div>
+                </div>
+
+                <div class="skill-info">
+                    <span>Proficiency</span>
+                    <span>65%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill" style="width:65%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="skill-card">
+
+                <div class="skill-header">
+                    <div class="skill-icon">🌐</div>
+
+                    <div>
+                        <h3>Web Development</h3>
+                        <p>HTML & CSS Fundamentals</p>
+                    </div>
+                </div>
+
+                <div class="skill-info">
+                    <span>Proficiency</span>
+                    <span>65%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill" style="width:65%"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SOFT SKILLS -->
+
+    <section class="soft-skills">
+
+        <h2>Personal <span>& Soft Skills</span></h2>
+
+        <p>
+            Essential interpersonal abilities that support
+            my personal and professional development.
+        </p>
+
+        <div class="soft-grid">
+
+            <div class="soft-card">
+                <div class="icon">💬</div>
+                <h3>Communication</h3>
+                <p>Expressing ideas and interacting effectively with others.</p>
+            </div>
+
+            <div class="soft-card">
+                <div class="icon">🤝</div>
+                <h3>Teamwork</h3>
+                <p>Working collaboratively to achieve shared goals.</p>
+            </div>
+
+            <div class="soft-card">
+                <div class="icon">⏰</div>
+                <h3>Time Management</h3>
+                <p>Organising tasks and meeting deadlines efficiently.</p>
+            </div>
+
+            <div class="soft-card">
+                <div class="icon">🧠</div>
+                <h3>Problem Solving</h3>
+                <p>Identifying challenges and finding practical solutions.</p>
+            </div>
+
+            <div class="soft-card">
+                <div class="icon">✨</div>
+                <h3>Creativity</h3>
+                <p>Developing creative ideas and visual presentations.</p>
+            </div>
+
+            <div class="soft-card">
+                <div class="icon">📌</div>
+                <h3>Leadership</h3>
+                <p>Taking responsibility and coordinating activities.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOFTWARE KNOWLEDGE -->
+
+    <section class="software">
+
+        <h2>Digital <span>Tools & Software</span></h2>
+
+        <p>
+            Applications and platforms I have experience using.
+        </p>
+
+        <div class="software-grid">
+
+            <div class="software-card">
+                <div class="icon">📝</div>
+                <h3>Microsoft Word</h3>
+                <p>Document Processing</p>
+            </div>
+
+            <div class="software-card">
+                <div class="icon">📊</div>
+                <h3>Microsoft Excel</h3>
+                <p>Spreadsheet Management</p>
+            </div>
+
+            <div class="software-card">
+                <div class="icon">📽️</div>
+                <h3>PowerPoint</h3>
+                <p>Presentation Design</p>
+            </div>
+
+            <div class="software-card">
+                <div class="icon">🎨</div>
+                <h3>Canva</h3>
+                <p>Graphic Design</p>
+            </div>
+
+            <div class="software-card">
+                <div class="icon">🎬</div>
+                <h3>Premiere Pro</h3>
+                <p>Video Editing</p>
+            </div>
+
+            <div class="software-card">
+                <div class="icon">💻</div>
+                <h3>Visual Studio Code</h3>
+                <p>HTML & CSS Editing</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DEVELOPMENT -->
+
+    <section class="development">
+
+        <h2>Continuous <span>Development</span></h2>
+
+        <p>
+            I believe that learning is a continuous process.
+            I always strive to improve my technical knowledge,
+            strengthen my professional abilities and explore
+            new technologies that can contribute to my future career.
+        </p>
+
+        <div class="quote">
+            "Learn, Improve, Grow and Achieve."
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 Nurin Natasya. All Rights Reserved.
+
+        <br>
+
+        Designed with ♡
+
+    </footer>
+
+</body>
+</html>
