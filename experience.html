@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,7 @@
 
     <link rel="icon" type="image/jpeg" href="images/flower.jpg">
 
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         * {
@@ -22,8 +23,6 @@
             background: #fff5f8;
             color: #222;
         }
-
-        /* NAVIGATION */
 
         nav {
             width: 100%;
@@ -64,8 +63,6 @@
             color: #d63384;
         }
 
-        /* HERO */
-
         .hero {
             text-align: center;
             padding: 65px 20px 45px;
@@ -99,8 +96,6 @@
             line-height: 1.8;
         }
 
-        /* SECTION */
-
         .section {
             padding: 35px 7% 55px;
         }
@@ -126,8 +121,6 @@
             margin-top: 7px;
         }
 
-        /* CARD GRID */
-
         .experience-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -135,8 +128,6 @@
             max-width: 1100px;
             margin: auto;
         }
-
-        /* ALL CARDS SAME FORMAT */
 
         .experience-card {
             background: white;
@@ -151,8 +142,6 @@
             transform: translateY(-7px);
             box-shadow: 0 12px 28px rgba(214,51,132,0.15);
         }
-
-        /* SQUARE IMAGE */
 
         .experience-card img {
             width: 100%;
@@ -198,7 +187,61 @@
             border-radius: 20px;
         }
 
-        /* FOOTER */
+        /* LIST CONTAINER */
+
+        .list-container {
+            max-width: 900px;
+            margin: 35px auto 0;
+            background: #ffffff;
+            padding: 28px 35px;
+            border-radius: 15px;
+            border: 1px solid #f4dce7;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .list-container h3 {
+            color: #d63384;
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        /* ORDERED LIST */
+
+        .ordered-list {
+            padding-left: 25px;
+        }
+
+        .ordered-list li {
+            color: #666;
+            font-size: 13px;
+            line-height: 2;
+            padding-left: 8px;
+            margin-bottom: 8px;
+        }
+
+        .ordered-list li::marker {
+            color: #d63384;
+            font-weight: 700;
+        }
+
+        /* CUSTOM MARKER */
+
+        .custom-marker-list {
+            padding-left: 25px;
+        }
+
+        .custom-marker-list li {
+            color: #666;
+            font-size: 13px;
+            line-height: 2;
+            padding-left: 8px;
+            margin-bottom: 8px;
+        }
+
+        .custom-marker-list li::marker {
+            color: #d63384;
+            font-size: 18px;
+        }
 
         footer {
             text-align: center;
@@ -246,6 +289,10 @@
                 padding-left: 5%;
                 padding-right: 5%;
             }
+
+            .list-container {
+                padding: 22px;
+            }
         }
     </style>
 </head>
@@ -269,7 +316,6 @@
         </ul>
     </nav>
 
-
     <!-- HERO SECTION -->
 
     <section class="hero">
@@ -283,7 +329,6 @@
             throughout my personal and academic journey.
         </p>
     </section>
-
 
     <!-- WORK EXPERIENCE -->
 
@@ -302,12 +347,14 @@
                 <div class="card-content">
                     <h3>Internship - SNI Engineering</h3>
                     <div class="date">27 July - 18 September 2026</div>
+
                     <p>
                         Completed an eight-week internship at Sustainable
                         & Innovation Engineering Sdn. Bhd., Skudai.
                         Gained experience in administration, documentation,
                         filing and office management.
                     </p>
+
                     <span class="tag">Internship</span>
                 </div>
             </div>
@@ -318,11 +365,13 @@
                 <div class="card-content">
                     <h3>Sales Assistant - Jakel</h3>
                     <div class="date">1 March - 1 August 2024</div>
+
                     <p>
                         Worked as a sales assistant at Jakel Johor Bahru.
                         Developed customer service, communication and
                         teamwork skills.
                     </p>
+
                     <span class="tag">Part-Time Work</span>
                 </div>
             </div>
@@ -333,20 +382,76 @@
                 <div class="card-content">
                     <h3>Cashier - Wow Shopper</h3>
                     <div class="date">9 September 2022 - 1 January 2023</div>
+
                     <p>
                         Worked as a cashier at Wow Shopper Senai.
                         Gained experience in handling transactions,
                         customer service and daily retail operations.
                     </p>
+
                     <span class="tag">Part-Time Work</span>
                 </div>
             </div>
 
         </div>
+
+        <!-- ORDERED LIST -->
+
+        <div class="list-container">
+
+            <h3>Employment History</h3>
+
+            <ol class="ordered-list">
+                <li>
+                    <strong>Cashier - Wow Shopper Senai</strong>
+                    (9 September 2022 - 1 January 2023)
+                </li>
+
+                <li>
+                    <strong>Sales Assistant - Jakel Johor Bahru</strong>
+                    (1 March - 1 August 2024)
+                </li>
+
+                <li>
+                    <strong>Industrial Trainee - SNI Engineering</strong>
+                    (27 July - 18 September 2026)
+                </li>
+            </ol>
+
+        </div>
+
     </section>
 
+    <!-- CUSTOM MARKER -->
 
-    <!-- LEADERSHIP AND ACTIVITIES -->
+    <section class="section">
+
+        <div class="section-title">
+            <h2>Internship <span>Responsibilities</span></h2>
+
+            <p>
+                Tasks and responsibilities during my industrial training
+                at SNI Engineering.
+            </p>
+        </div>
+
+        <div class="list-container">
+
+            <h3>Main Responsibilities</h3>
+
+            <ul class="custom-marker-list">
+                <li>Managed documents and office filing.</li>
+                <li>Prepared purchase orders and quotations.</li>
+                <li>Organised invoices and SST records.</li>
+                <li>Assisted with company profile and website content.</li>
+                <li>Handled administrative documentation.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- LEADERSHIP & ACTIVITIES -->
 
     <section class="section">
 
@@ -363,11 +468,13 @@
                 <div class="card-content">
                     <h3>Kayak Activity - Kor Kembara UiTM</h3>
                     <div class="date">Pulau Besar, Melaka</div>
+
                     <p>
                         Participated in a kayaking activity organised
                         by Kor Kembara UiTM. This experience enhanced
                         my confidence, teamwork and outdoor skills.
                     </p>
+
                     <span class="tag">Outdoor Activity</span>
                 </div>
             </div>
@@ -378,11 +485,13 @@
                 <div class="card-content">
                     <h3>IMS Club Facilitator</h3>
                     <div class="date">20 November 2025</div>
+
                     <p>
                         Served as a facilitator under IMS Club
                         at SMK Gemereh, assisting with programme
                         activities and student participation.
                     </p>
+
                     <span class="tag">Facilitator</span>
                 </div>
             </div>
@@ -393,11 +502,13 @@
                 <div class="card-content">
                     <h3>IMS Team Building</h3>
                     <div class="date">1st Place - Group Competition</div>
+
                     <p>
                         Achieved first place as a group in the
                         IMS Team Building activity through teamwork,
                         cooperation and effective communication.
                     </p>
+
                     <span class="tag">Team Achievement</span>
                 </div>
             </div>
@@ -408,10 +519,12 @@
                 <div class="card-content">
                     <h3>Score Orienteering - Kor Kembara</h3>
                     <div class="date">13 December 2025</div>
+
                     <p>
                         Achieved second place in the Score Orienteering
                         competition as a duo under Kor Kembara.
                     </p>
+
                     <span class="tag">2nd Place</span>
                 </div>
             </div>
@@ -422,11 +535,13 @@
                 <div class="card-content">
                     <h3>JPK Kolej Kediaman C</h3>
                     <div class="date">Session 2026/2027</div>
+
                     <p>
                         Served as a committee member under the
                         Multimedia Bureau, contributing to media,
                         publicity and documentation activities.
                     </p>
+
                     <span class="tag">Leadership</span>
                 </div>
             </div>
@@ -437,11 +552,13 @@
                 <div class="card-content">
                     <h3>Jamuan Makan Kembara Semester 3</h3>
                     <div class="date">22 January 2026</div>
+
                     <p>
                         Served as Assistant Programme Leader and
                         Master of Ceremony for the Semester 3
                         Kembara dinner programme.
                     </p>
+
                     <span class="tag">Programme Committee</span>
                 </div>
             </div>
@@ -452,11 +569,13 @@
                 <div class="card-content">
                     <h3>School Event Emcee</h3>
                     <div class="date">School Years</div>
+
                     <p>
                         Frequently appointed as an emcee for school
                         events, developing public speaking,
                         communication and confidence.
                     </p>
+
                     <span class="tag">Public Speaking</span>
                 </div>
             </div>
@@ -467,11 +586,13 @@
                 <div class="card-content">
                     <h3>Projek Shopping Raya - Mydin</h3>
                     <div class="date">7 March 2026</div>
+
                     <p>
                         Volunteered in providing shopping contributions
                         for asnaf recipients under Projek Shopping Raya
                         at Mydin Mutiara Rini.
                     </p>
+
                     <span class="tag">Volunteering</span>
                 </div>
             </div>
@@ -482,11 +603,13 @@
                 <div class="card-content">
                     <h3>SULAM Programme Leader - JSI1105A</h3>
                     <div class="date">UiTM Johor, Segamat</div>
+
                     <p>
                         Led the class SULAM programme with a booth
                         themed Child Grooming, focusing on awareness
                         and educational activities.
                     </p>
+
                     <span class="tag">Programme Leader</span>
                 </div>
             </div>
@@ -497,12 +620,14 @@
                 <div class="card-content">
                     <h3>Karnival Kempen Internet Selamat</h3>
                     <div class="date">UiTM Collaboration with MCMC</div>
+
                     <p>
                         Served as an emcee for Karnival Kempen Internet
                         Selamat, a programme organised in collaboration
                         with the Malaysian Communications and Multimedia
                         Commission (MCMC).
                     </p>
+
                     <span class="tag">Event Emcee</span>
                 </div>
             </div>
@@ -510,8 +635,7 @@
         </div>
     </section>
 
-
-    <!-- ACHIEVEMENTS -->
+    <!-- ACHIEVEMENTS & AWARDS -->
 
     <section class="section">
 
@@ -528,10 +652,12 @@
                 <div class="card-content">
                     <h3>1st Place - IMS Team Building</h3>
                     <div class="date">Group Competition</div>
+
                     <p>
                         Awarded first place as a group in the
                         IMS Team Building competition.
                     </p>
+
                     <span class="tag">1st Place</span>
                 </div>
             </div>
@@ -542,10 +668,12 @@
                 <div class="card-content">
                     <h3>2nd Place - Score Orienteering</h3>
                     <div class="date">13 December 2025</div>
+
                     <p>
                         Achieved second place in a duo category
                         under Kor Kembara.
                     </p>
+
                     <span class="tag">2nd Place</span>
                 </div>
             </div>
@@ -556,10 +684,12 @@
                 <div class="card-content">
                     <h3>Best Group Presentation - The Coolest.CO</h3>
                     <div class="date">Semester 4 - ENT300</div>
+
                     <p>
                         Achieved third place for Best Group Presentation
                         through The Coolest.CO project in ENT300.
                     </p>
+
                     <span class="tag">3rd Place</span>
                 </div>
             </div>
@@ -570,17 +700,21 @@
                 <div class="card-content">
                     <h3>Dean's Award - Semester 4</h3>
                     <div class="date">GPA 3.78</div>
+
                     <p>
                         Received the Dean's Award in recognition
                         of academic performance during Semester 4
                         with a GPA of 3.78.
                     </p>
+
                     <span class="tag">Academic Achievement</span>
                 </div>
             </div>
 
         </div>
     </section>
+
+    <!-- PROFESSIONAL SKILLS -->
 
     <section class="section">
 
@@ -596,10 +730,12 @@
 
                 <div class="card-content">
                     <h3>Communication Skills</h3>
+
                     <p>
                         Improved communication and interpersonal skills
                         through emceeing, teamwork and customer service.
                     </p>
+
                     <span class="tag">Soft Skills</span>
                 </div>
             </div>
@@ -609,11 +745,13 @@
 
                 <div class="card-content">
                     <h3>Leadership & Teamwork</h3>
+
                     <p>
                         Developed leadership, collaboration and
                         problem-solving abilities through university
                         programmes and committee responsibilities.
                     </p>
+
                     <span class="tag">Leadership</span>
                 </div>
             </div>
@@ -623,16 +761,20 @@
 
                 <div class="card-content">
                     <h3>Administrative Skills</h3>
+
                     <p>
                         Gained practical knowledge in documentation,
                         filing, record management and office administration.
                     </p>
+
                     <span class="tag">Administration</span>
                 </div>
             </div>
 
         </div>
     </section>
+
+    <!-- FOOTER -->
 
     <footer>
         <p>© 2026 <span>Nurin Natasya</span>. All Rights Reserved.</p>
